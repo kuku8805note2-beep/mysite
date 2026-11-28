@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c35">
+  <meta name="description" content="해외 병원을 위한 신뢰할 수 있는 AI 기반 원격 판독 서비스, 원격판독">
+  <title>원격판독 | 더 빠르고 신뢰할 수 있는 판독 지원</title>
+  <style>
+    :root {
+      --forest: #123c35;
+      --green: #167363;
+      --mint: #dff2e9;
+      --lime: #c8e9a8;
+      --ink: #1e302d;
+      --muted: #647570;
+      --paper: #ffffff;
+      --soft: #f3f8f5;
+      --line: #dce8e2;
+      --shadow: 0 24px 70px rgba(18, 60, 53, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .site-header {
+      position: absolute;
+      z-index: 5;
+      top: 0; right: 0; left: 0;
+      color: #fff;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; min-height: 82px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.12); }
+    .brand-mark svg { width: 22px; height: 22px; }
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 48px; padding: 0 21px; border: 0; border-radius: 999px;
+      font-weight: 750; transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      cursor: pointer;
+    }
+    .nav-cta { min-height: 42px; color: var(--forest); background: var(--lime); font-size: .9rem; }
+    .button:hover, .nav-cta:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--forest); background: var(--lime); box-shadow: 0 10px 28px rgba(10, 30, 24, .18); }
+    .button-primary:hover { background: #d7f0bd; }
+    .button-ghost { border: 1px solid rgba(255,255,255,.42); color: #fff; background: rgba(255,255,255,.07); }
+    .hero {
+      position: relative; overflow: hidden; min-height: 690px; padding: 158px 0 90px;
+      color: #fff; background: radial-gradient(circle at 78% 46%, rgba(37, 137, 112, .42), transparent 29%), linear-gradient(118deg, #102f2d 0%, #123c35 55%, #155447 100%);
+    }
+    .hero::before, .hero::after { position: absolute; content: ""; border: 1px solid rgba(205, 240, 221, .13); border-radius: 50%; pointer-events: none; }
+    .hero::before { width: 600px; height: 600px; top: 100px; right: -85px; }
+    .hero::after { width: 460px; height: 460px; top: 170px; right: -15px; }
+    .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 50px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin: 0 0 20px; color: #c8e9a8; font-size: .78rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .eyebrow::before { width: 23px; height: 2px; content: ""; background: currentColor; }
+    h1 { max-width: 680px; margin: 0; font-size: clamp(2.6rem, 5.3vw, 4.45rem); line-height: 1.16; letter-spacing: -.065em; word-break: keep-all; }
+    h1 em { color: var(--lime); font-style: normal; }
+    .hero-copy { max-width: 570px; margin: 24px 0 30px; color: rgba(255,255,255,.76); font-size: 1.08rem; word-break: keep-all; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin: 20px 0 0; color: rgba(255,255,255,.56); font-size: .8rem; }
+    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .scan-card {
+      position: relative; width: min(100%, 390px); aspect-ratio: 1.03; padding: 22px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 28px; background: linear-gradient(150deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+      box-shadow: 0 32px 90px rgba(0,0,0,.2); backdrop-filter: blur(12px); transform: rotate(2deg);
+    }
+    .scan-top { display: flex; align-items: center; justify-content: space-between; color: rgba(255,255,255,.7); font-size: .72rem; }
+    .live { display: inline-flex; align-items: center; gap: 6px; color: #c8e9a8; font-weight: 700; }
+    .live::before { width: 7px; height: 7px; border-radius: 50%; content: ""; background: #a7e17e; box-shadow: 0 0 12px #a7e17e; }
+    .scan-image { position: absolute; inset: 62px 24px 55px; display: grid; place-items: center; overflow: hidden; border: 1px solid rgba(211,255,228,.16); border-radius: 20px; background: radial-gradient(ellipse at center, rgba(72, 151, 127, .25), rgba(13, 42, 40, .76)); }
+    .scan-image svg { width: 84%; height: 88%; }
+    .scan-line { position: absolute; right: 8%; left: 8%; top: 45%; height: 2px; background: linear-gradient(90deg, transparent, #c8e9a8, transparent); box-shadow: 0 0 15px #b9ed9e; animation: scan 4s ease-in-out infinite alternate; }
+    @keyframes scan { from { transform: translateY(-70px); } to { transform: translateY(80px); } }
+    .scan-bottom { position: absolute; right: 23px; bottom: 20px; left: 23px; display: flex; justify-content: space-between; color: rgba(255,255,255,.62); font-size: .7rem; }
+    .floating-tag { position: absolute; display: flex; align-items: center; gap: 10px; padding: 13px 16px; border: 1px solid rgba(255,255,255,.22); border-radius: 15px; color: white; background: rgba(20, 63, 55, .82); box-shadow: 0 16px 40px rgba(0,0,0,.18); backdrop-filter: blur(10px); font-size: .8rem; font-weight: 700; }
+    .floating-tag strong { display: block; color: var(--lime); font-size: 1rem; }
+    .tag-a { top: 36px; right: -12px; }
+    .tag-b { bottom: 25px; left: -28px; }
+    .tag-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: rgba(200,233,168,.13); color: var(--lime); font-size: 1.1rem; }
+    .trust-strip { border-bottom: 1px solid var(--line); background: #fff; }
+    .trust-inner { display: flex; align-items: center; justify-content: center; gap: 34px; min-height: 82px; color: var(--muted); font-size: .82rem; font-weight: 650; }
+    .trust-item { display: inline-flex; align-items: center; gap: 9px; }
+    .trust-check { color: var(--green); font-size: 1rem; font-weight: 900; }
+    section { padding: 100px 0; }
+    .section-kicker { margin: 0 0 13px; color: var(--green); font-size: .76rem; font-weight: 850; letter-spacing: .14em; }
+    h2 { margin: 0; color: var(--forest); font-size: clamp(2rem, 4vw, 3rem); line-height: 1.25; letter-spacing: -.055em; word-break: keep-all; }
+    .section-intro { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 1.02rem; word-break: keep-all; }
+    .problem-section { background: var(--soft); }
+    .problem-head { max-width: 730px; margin: 0 auto 48px; text-align: center; }
+    .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .problem-card { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
+    .problem-num { display: grid; width: 40px; height: 40px; place-items: center; margin-bottom: 25px; border-radius: 13px; color: var(--green); background: var(--mint); font-size: .85rem; font-weight: 900; }
+    .problem-card h3, .benefit-card h3 { margin: 0 0 10px; color: var(--forest); font-size: 1.12rem; letter-spacing: -.03em; }
+    .problem-card p, .benefit-card p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .product-section { overflow: hidden; }
+    .product-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 70px; }
+    .product-visual { position: relative; min-height: 420px; display: grid; place-items: center; border-radius: 26px; background: linear-gradient(145deg, #e6f4ed, #f6faf7); }
+    .product-orbit { position: absolute; width: 290px; height: 290px; border: 1px solid #bddccd; border-radius: 50%; }
+    .product-orbit::before, .product-orbit::after { position: absolute; content: ""; border: 1px solid #d0e6da; border-radius: 50%; }
+    .product-orbit::before { inset: 26px; }.product-orbit::after { inset: 54px; }
+    .product-center { position: relative; z-index: 1; display: grid; width: 120px; height: 120px; place-items: center; border-radius: 32px; color: #fff; background: linear-gradient(145deg, #238c75, #145144); box-shadow: 0 18px 40px rgba(22,115,99,.25); }
+    .product-center svg { width: 62px; height: 62px; }
+    .orbit-node { position: absolute; z-index: 2; display: grid; width: 50px; height: 50px; place-items: center; border: 1px solid #d4e5dc; border-radius: 16px; color: var(--green); background: #fff; box-shadow: 0 8px 24px rgba(18,60,53,.08); font-size: 1.2rem; }
+    .node-1 { top: 44px; left: 50%; transform: translateX(-50%); }.node-2 { right: 30px; top: 50%; transform: translateY(-50%); }.node-3 { bottom: 44px; left: 50%; transform: translateX(-50%); }.node-4 { left: 30px; top: 50%; transform: translateY(-50%); }
+    .product-points { display: grid; gap: 18px; margin-top: 30px; }
+    .product-point { display: flex; gap: 13px; color: var(--muted); font-size: .9rem; }
+    .point-check { flex: 0 0 23px; width: 23px; height: 23px; display: grid; place-items: center; border-radius: 50%; color: var(--green); background: var(--mint); font-size: .75rem; font-weight: 900; }
+    .benefit-section { background: var(--forest); color: white; }
+    .benefit-section h2 { color: white; }.benefit-section .section-kicker { color: var(--lime); }.benefit-section .section-intro { color: rgba(255,255,255,.67); }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 45px; }
+    .benefit-card { min-height: 255px; padding: 28px; border: 1px solid rgba(255,255,255,.14); border-radius: 20px; background: rgba(255,255,255,.055); }
+    .benefit-card h3 { margin-top: 24px; color: white; }.benefit-card p { color: rgba(255,255,255,.67); }
+    .benefit-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 15px; color: var(--lime); background: rgba(200,233,168,.12); font-size: 1.25rem; }
+    .expert-section { background: #fff; }
+    .expert-head { max-width: 720px; margin-bottom: 36px; }
+    .expert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .expert-card { display: flex; min-height: 270px; flex-direction: column; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: #fbfdfb; transition: transform .2s ease, box-shadow .2s ease; }
+    .expert-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(18,60,53,.1); }
+    .expert-avatar { display: grid; width: 58px; height: 58px; place-items: center; margin-bottom: 17px; border-radius: 18px; color: var(--green); background: var(--mint); font-size: 1.15rem; font-weight: 850; }
+    .expert-specialty { margin: 0 0 7px; color: var(--green); font-size: .72rem; font-weight: 800; letter-spacing: .04em; }
+    .expert-card h3 { margin: 0; color: var(--forest); font-size: 1.15rem; }
+    .expert-card p { margin: 9px 0 19px; color: var(--muted); font-size: .85rem; }
+    .expert-link { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; color: var(--green); font-size: .82rem; font-weight: 800; }
+    .expert-disclaimer { margin: 20px 0 0; color: #788780; font-size: .75rem; }
+    .case-section { background: #f7faf8; }
+    .case-head { display: flex; align-items: end; justify-content: space-between; gap: 25px; margin-bottom: 35px; }
+    .case-note { max-width: 275px; color: var(--muted); font-size: .8rem; text-align: right; }
+    .case-card { display: grid; grid-template-columns: .8fr 1.2fr; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 16px 44px rgba(18,60,53,.06); }
+    .case-placeholder { min-height: 300px; display: grid; place-items: center; padding: 30px; color: #d8ebe1; background: linear-gradient(140deg, #17483f, #286c5d); text-align: center; }
+    .case-placeholder-inner { max-width: 210px; }.case-placeholder svg { width: 56px; height: 56px; margin-bottom: 12px; }.case-placeholder strong { display: block; color: white; font-size: .92rem; }.case-placeholder span { display: block; margin-top: 5px; font-size: .75rem; }
+    .case-content { display: flex; flex-direction: column; justify-content: center; padding: 38px; }
+    .case-label { align-self: flex-start; padding: 5px 10px; border-radius: 999px; color: var(--green); background: var(--mint); font-size: .7rem; font-weight: 800; }
+    .case-content h3 { margin: 17px 0 10px; color: var(--forest); font-size: 1.35rem; letter-spacing: -.04em; }.case-content p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .case-stats { display: flex; gap: 34px; margin-top: 25px; padding-top: 22px; border-top: 1px solid var(--line); }.case-stat strong { display: block; color: var(--green); font-size: 1.2rem; }.case-stat span { color: var(--muted); font-size: .72rem; }
+    .contact-section { position: relative; overflow: hidden; background: linear-gradient(130deg, #eaf5ee, #f8fbf9); }
+    .contact-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: start; gap: 60px; }
+    .contact-aside { position: sticky; top: 32px; }.contact-promise { margin-top: 30px; padding: 21px; border: 1px solid #d8e9df; border-radius: 17px; background: rgba(255,255,255,.66); }
+    .contact-promise strong { display: block; color: var(--forest); font-size: .9rem; }.contact-promise span { display: block; margin-top: 5px; color: var(--muted); font-size: .8rem; }
+    .contact-form { padding: 34px; border: 1px solid rgba(18,60,53,.09); border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+    .form-title { margin: 0 0 22px; color: var(--forest); font-size: 1.15rem; font-weight: 800; }
+    .field { margin-bottom: 17px; }.field label { display: block; margin-bottom: 7px; color: #334842; font-size: .81rem; font-weight: 750; }
+    .field input, .field select, .field textarea { display: block; width: 100%; min-height: 49px; padding: 12px 14px; border: 1px solid #d9e5df; border-radius: 11px; outline: 0; color: var(--ink); background: #fbfdfb; transition: border .2s, box-shadow .2s; }
+    .field textarea { min-height: 100px; resize: vertical; }.field input:focus, .field select:focus, .field textarea:focus { border-color: #55a18d; box-shadow: 0 0 0 3px rgba(22,115,99,.1); }
+    .required { color: #bd5d47; }.form-submit { width: 100%; min-height: 53px; margin-top: 5px; border-radius: 12px; color: white; background: var(--green); box-shadow: none; }.form-submit:hover { background: #105c4f; }
+    .privacy-note { margin: 13px 0 0; color: #84918c; font-size: .72rem; text-align: center; }.form-message { display: none; margin-top: 14px; padding: 12px; border-radius: 10px; color: var(--forest); background: var(--mint); font-size: .84rem; }
+    .site-footer { padding: 38px 0; color: rgba(255,255,255,.7); background: #0c2c28; }
+    .footer-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }.footer-brand { color: #fff; }.footer-meta { margin-top: 15px; font-size: .76rem; }.footer-links { display: flex; flex-wrap: wrap; gap: 20px; font-size: .78rem; }.copyright { margin-top: 24px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.13); color: rgba(255,255,255,.45); font-size: .7rem; }
+    @media (max-width: 850px) {
+      .hero { min-height: auto; padding: 140px 0 70px; }.hero-grid { grid-template-columns: 1fr; gap: 18px; }.hero-copy { max-width: 620px; }.visual { min-height: 355px; }.scan-card { width: min(75%, 380px); }
+      .product-grid { grid-template-columns: 1fr; gap: 38px; }.product-visual { min-height: 360px; }.product-copy { max-width: 700px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 30px; }.contact-aside { position: static; }.contact-promise { max-width: 420px; }
+    }
+    @media (max-width: 640px) {
+      .wrap { width: min(100% - 36px, 520px); }.nav { min-height: 70px; }.brand { font-size: 1rem; }.brand-mark { width: 32px; height: 32px; }.nav-cta { min-height: 39px; padding: 0 14px; font-size: .78rem; }
+      .hero { padding: 120px 0 54px; }.hero-grid { gap: 5px; }.eyebrow { font-size: .68rem; }.hero-copy { margin: 18px 0 24px; font-size: .97rem; }.hero-actions { display: grid; grid-template-columns: 1fr; }.hero-actions .button { width: 100%; }.hero-note { font-size: .72rem; }
+      .visual { min-height: 315px; }.scan-card { width: 82%; padding: 16px; border-radius: 22px; }.scan-image { inset: 54px 17px 48px; }.scan-bottom { right: 17px; bottom: 16px; left: 17px; }.floating-tag { padding: 10px 12px; font-size: .72rem; }.tag-a { top: 15px; right: 0; }.tag-b { bottom: 6px; left: 0; }.tag-icon { width: 29px; height: 29px; }
+      .trust-inner { justify-content: flex-start; gap: 11px 18px; min-height: 72px; flex-wrap: wrap; padding: 14px 0; font-size: .7rem; }.trust-item { gap: 5px; }
+      section { padding: 70px 0; }h2 { font-size: clamp(1.8rem, 8vw, 2.35rem); }.section-intro { font-size: .92rem; }
+      .problem-head { margin-bottom: 30px; }.problem-grid, .benefit-grid { grid-template-columns: 1fr; gap: 12px; }.problem-card { padding: 22px; }.problem-num { margin-bottom: 17px; }.benefit-grid { margin-top: 30px; }.benefit-card { min-height: auto; padding: 23px; }.benefit-card h3 { margin-top: 17px; }
+      .product-visual { min-height: 300px; }.product-orbit { width: 245px; height: 245px; }.product-center { width: 100px; height: 100px; border-radius: 27px; }.product-center svg { width: 52px; height: 52px; }.orbit-node { width: 43px; height: 43px; border-radius: 14px; }.node-1 { top: 28px; }.node-3 { bottom: 28px; }.node-2 { right: 17px; }.node-4 { left: 17px; }
+      .case-head { display: block; }.case-note { margin-top: 14px; text-align: left; }.case-card { grid-template-columns: 1fr; }.case-placeholder { min-height: 190px; }.case-content { padding: 25px; }.case-content h3 { font-size: 1.2rem; }.case-stats { gap: 22px; }
+      .contact-form { padding: 24px 19px; border-radius: 19px; }.contact-promise { padding: 17px; }.footer-top { align-items: flex-start; flex-direction: column; }.footer-links { gap: 12px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap" aria-label="주요 메뉴">
+      <a class="brand" href="#top" aria-label="원격판독 홈">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72m0-12.72L5.64 18.36" stroke="#C8E9A8" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></span>
+        <span>원격판독</span>
+      </a>
+      <a class="nav-cta" href="#contact">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">AI-POWERED TELERADIOLOGY</p>
+          <h1>더 빠른 판독으로<br><em>더 나은 진료</em>를 연결합니다</h1>
+          <p class="hero-copy">판독 인력과 시간대의 한계를 넘어, 해외 병원의 진료 흐름에 맞춘 AI 기반 원격 판독 지원을 경험해 보세요.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#contact">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+            <a class="button button-ghost" href="#product">서비스 알아보기</a>
+          </div>
+          <p class="hero-note">병원의 환경과 필요에 맞춰 도입 상담을 지원합니다.</p>
+        </div>
+        <div class="visual" aria-label="의료 영상 판독을 표현한 그래픽">
+          <div class="scan-card">
+            <div class="scan-top"><span>MEDICAL IMAGE REVIEW</span><span class="live">분석 지원</span></div>
+            <div class="scan-image">
+              <svg viewBox="0 0 300 260" fill="none" aria-hidden="true">
+                <circle cx="150" cy="130" r="98" stroke="#78BDA5" stroke-opacity=".28"/>
+                <circle cx="150" cy="130" r="76" stroke="#A9D9BE" stroke-opacity=".28"/>
+                <path d="M112 48c-24 9-40 32-43 65-4 42 12 77 33 90 9 6 18 3 23-7 8-16 10-47 9-77-1-35-7-62-22-71Zm76 0c24 9 40 32 43 65 4 42-12 77-33 90-9 6-18 3-23-7-8-16-10-47-9-77 1-35 7-62 22-71Z" fill="#A8D6BF" fill-opacity=".13" stroke="#B7E5C9" stroke-opacity=".7" stroke-width="2"/>
+                <path d="M150 40v180M72 130h156M95 75l110 110m0-110L95 185" stroke="#92C9AE" stroke-opacity=".38" stroke-width="1.2"/>
+                <circle cx="150" cy="130" r="8" fill="#C8E9A8"/><circle cx="150" cy="130" r="18" stroke="#C8E9A8" stroke-opacity=".55"/>
+              </svg>
+              <div class="scan-line"></div>
+            </div>
+            <div class="scan-bottom"><span>Secure workflow</span><span>Clinical review support</span></div>
+          </div>
+          <div class="floating-tag tag-a"><span class="tag-icon">◷</span><span><strong>시간대 제약 완화</strong>진료 흐름에 맞춘 지원</span></div>
+          <div class="floating-tag tag-b"><span class="tag-icon">✦</span><span><strong>AI 기반 보조</strong>판독 업무의 효율 향상</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip" aria-label="서비스 방향">
+      <div class="wrap trust-inner">
+        <span class="trust-item"><span class="trust-check">✓</span>해외 병원 맞춤 상담</span>
+        <span class="trust-item"><span class="trust-check">✓</span>AI 기반 판독 지원</span>
+        <span class="trust-item"><span class="trust-check">✓</span>안전한 협업 프로세스</span>
+      </div>
+    </div>
+
+    <section class="problem-section" id="challenge">
+      <div class="wrap">
+        <div class="problem-head">
+          <p class="section-kicker">THE CHALLENGE</p>
+          <h2>판독이 늦어지면<br>진료의 다음 단계도 늦어집니다</h2>
+          <p class="section-intro">해외 병원은 전문 인력 확보부터 시차와 업무량까지, 영상 판독 과정에서 여러 현실적인 어려움을 겪고 있습니다.</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card"><span class="problem-num">01</span><h3>전문 인력 부족</h3><p>지역별 전문의 수급 차이로 검사량에 맞는 판독 체계를 유지하기 어렵습니다.</p></article>
+          <article class="problem-card"><span class="problem-num">02</span><h3>늘어나는 판독 대기</h3><p>검사 건수가 늘수록 판독 대기가 길어지고 의료진의 업무 부담도 커집니다.</p></article>
+          <article class="problem-card"><span class="problem-num">03</span><h3>시차와 운영 공백</h3><p>현지 운영 시간과 전문 인력의 근무 시간 차이로 판독 연속성을 확보하기 어렵습니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="product-section" id="product">
+      <div class="wrap product-grid">
+        <div class="product-visual" aria-label="병원과 판독 지원 시스템을 연결하는 그래픽">
+          <div class="product-orbit"></div>
+          <div class="orbit-node node-1" aria-hidden="true">＋</div><div class="orbit-node node-2" aria-hidden="true">⌕</div><div class="orbit-node node-3" aria-hidden="true">✦</div><div class="orbit-node node-4" aria-hidden="true">⌂</div>
+          <div class="product-center" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M14 12h24l12 12v28H14V12Z" stroke="white" stroke-width="3" stroke-linejoin="round"/><path d="M38 12v13h12M22 34h20M22 42h15" stroke="#C8E9A8" stroke-width="3" stroke-linecap="round"/></svg></div>
+        </div>
+        <div class="product-copy">
+          <p class="section-kicker">OUR SOLUTION</p>
+          <h2>병원과 판독 전문가를<br>더 가까이 연결하는 서비스</h2>
+          <p class="section-intro">원격판독은 AI 기술을 활용해 영상 판독 업무를 보조하고, 병원별 운영 방식에 맞는 원격 협업 과정을 설계합니다.</p>
+          <div class="product-points">
+            <div class="product-point"><span class="point-check">✓</span><span>병원의 검사 환경과 판독 흐름을 먼저 파악합니다.</span></div>
+            <div class="product-point"><span class="point-check">✓</span><span>AI 기반 분석 보조와 전문 판독 프로세스를 연결합니다.</span></div>
+            <div class="product-point"><span class="point-check">✓</span><span>도입 전 샘플 검토와 상담으로 적용 가능성을 함께 확인합니다.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="benefit-section" id="benefits">
+      <div class="wrap">
+        <p class="section-kicker">WHY REMOTE READ</p>
+        <h2>병원 운영에 도움이 되는<br>세 가지 연결</h2>
+        <p class="section-intro">기술을 더하는 데 그치지 않고, 현장의 판독 과정이 원활하게 이어지도록 돕습니다.</p>
+        <div class="benefit-grid">
+          <article class="benefit-card"><span class="benefit-icon" aria-hidden="true">◷</span><h3>판독 흐름을 더 빠르게</h3><p>AI 보조 기능과 원격 협업으로 판독 대기 부담을 줄이고, 진료 흐름을 지원합니다.</p></article>
+          <article class="benefit-card"><span class="benefit-icon" aria-hidden="true">◎</span><h3>필요에 맞춘 운영 설계</h3><p>병원의 검사량과 운영 시간, 현지 환경을 고려해 적합한 협업 방식을 함께 찾습니다.</p></article>
+          <article class="benefit-card"><span class="benefit-icon" aria-hidden="true">⌁</span><h3>국경을 넘어 안전하게</h3><p>도입 상담에서 데이터 흐름과 보안 요구사항을 확인하고, 병원 기준에 맞춰 논의합니다.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="expert-section" id="experts">
+      <div class="wrap">
+        <div class="expert-head">
+          <p class="section-kicker">OUR READERS</p>
+          <h2>분야별 판독 전문가</h2>
+          <p class="section-intro">각 분야의 임상 경험을 바탕으로 병원의 판독 협업을 지원하는 전문가를 소개합니다.</p>
+        </div>
+        <div class="expert-grid">
+          <a class="expert-card" href="experts.html#reader-neuro">
+            <span class="expert-avatar" aria-hidden="true">김</span><p class="expert-specialty">신경 영상</p><h3>김서윤 판독 전문가</h3>
+            <p>뇌·두경부 영상 판독 분야의 업무 경험을 바탕으로 협업 과정을 지원합니다.</p><span class="expert-link">프로필 소개 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="expert-card" href="experts.html#reader-chest">
+            <span class="expert-avatar" aria-hidden="true">이</span><p class="expert-specialty">흉부 영상</p><h3>이도현 판독 전문가</h3>
+            <p>흉부 영상 검토 경험을 바탕으로 병원별 판독 요구사항을 함께 살펴봅니다.</p><span class="expert-link">프로필 소개 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="expert-card" href="experts.html#reader-body">
+            <span class="expert-avatar" aria-hidden="true">박</span><p class="expert-specialty">복부 영상</p><h3>박하린 판독 전문가</h3>
+            <p>복부 영상 판독 분야의 협업 경험을 바탕으로 효율적인 업무 흐름을 고민합니다.</p><span class="expert-link">프로필 소개 보기 <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <p class="expert-disclaimer">※ 아래 전문가는 페이지 구성 예시를 위한 가상 프로필입니다. 실제 인물이나 검증된 이력을 나타내지 않습니다.</p>
+      </div>
+    </section>
+
+    <section class="case-section" id="cases">
+      <div class="wrap">
+        <div class="case-head">
+          <div><p class="section-kicker">CUSTOMER STORIES</p><h2>함께 만들어 갈<br>고객 사례</h2></div>
+          <p class="case-note">고객 동의와 검증된 자료를 바탕으로 사례를 소개할 예정입니다.</p>
+        </div>
+        <article class="case-card">
+          <div class="case-placeholder"><div class="case-placeholder-inner"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M12 52V18a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v34H12Z" stroke="currentColor" stroke-width="3"/><path d="M22 28h20M22 36h20M22 44h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M8 52h48" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><strong>고객 사례 준비 중</strong><span>병원과 함께한 실제 사례가 이 자리에 들어갑니다.</span></div></div>
+          <div class="case-content"><span class="case-label">CUSTOMER CASE</span><h3>귀 병원의 다음 사례를 기다립니다</h3><p>서비스 도입 전 샘플 검토부터 운영 방식 논의까지, 병원의 상황을 듣고 함께 가능성을 살펴보겠습니다.</p><div class="case-stats"><div class="case-stat"><strong>1:1</strong><span>병원 맞춤 상담</span></div><div class="case-stat"><strong>FREE</strong><span>초기 샘플 검토 신청</span></div></div></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-aside">
+          <p class="section-kicker">LET'S TALK</p>
+          <h2>무료 샘플로<br>먼저 확인해 보세요</h2>
+          <p class="section-intro">병원의 요구사항을 남겨주시면 담당자가 확인 후 상담을 안내해 드립니다.</p>
+          <div class="contact-promise"><strong>해외 병원 전담 상담</strong><span>기관의 위치와 판독 환경에 맞춰 도입 문의를 도와드립니다.</span></div>
+        </div>
+        <form class="contact-form" id="sample-form">
+          <p class="form-title">무료 샘플 신청 및 상담 문의</p>
+          <div class="field"><label for="hospital">병원 / 기관명 <span class="required">*</span></label><input id="hospital" name="hospital" autocomplete="organization" placeholder="병원 또는 기관 이름" required></div>
+          <div class="field"><label for="country">국가 / 지역</label><input id="country" name="country" autocomplete="country-name" placeholder="예: Singapore"></div>
+          <div class="field"><label for="name">담당자 이름 <span class="required">*</span></label><input id="name" name="name" autocomplete="name" placeholder="이름을 입력해 주세요" required></div>
+          <div class="field"><label for="contact-info">연락처 또는 이메일 <span class="required">*</span></label><input id="contact-info" name="contact" autocomplete="email" placeholder="회신받을 연락처 또는 이메일" required></div>
+          <div class="field"><label for="needs">문의 내용</label><textarea id="needs" name="needs" placeholder="관심 있는 검사 종류나 상담 내용을 적어 주세요"></textarea></div>
+          <button class="button form-submit" type="submit">무료 샘플 신청하기 <span aria-hidden="true">→</span></button>
+          <p class="privacy-note">제출하신 정보는 문의 회신을 위해서만 사용됩니다.</p>
+          <div class="form-message" id="form-message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72m0-12.72L5.64 18.36" stroke="#C8E9A8" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></span><span>원격판독</span></a>
+        <a class="button button-primary" href="#contact">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="footer-meta">해외 병원을 위한 AI 기반 원격 판독 지원</div>
+      <div class="copyright">© 2026 원격판독. All rights reserved.</div>
+    </div>
+  </footer>
+  <script>
+    // 폼 입력을 확인하고, 접수 서버 연결 전에는 안내 메시지를 표시합니다.
+    document.getElementById('sample-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!this.reportValidity()) return;
+      const message = document.getElementById('form-message');
+      message.textContent = '입력 내용을 확인했습니다. 실제 신청 접수를 위해서는 담당자 이메일 또는 접수 서버 연결이 필요합니다.';
+      message.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
