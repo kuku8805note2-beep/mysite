@@ -122,7 +122,8 @@
     .benefit-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 15px; color: var(--lime); background: rgba(200,233,168,.12); font-size: 1.25rem; }
     .expert-section { background: #fff; }
     .expert-head { max-width: 720px; margin-bottom: 36px; }
-    .expert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .expert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .expert-photo { width: 58px; height: 58px; margin-bottom: 17px; border: 2px solid #dce8e2; border-radius: 18px; object-fit: cover; }
     .expert-card { display: flex; min-height: 270px; flex-direction: column; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: #fbfdfb; transition: transform .2s ease, box-shadow .2s ease; }
     .expert-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(18,60,53,.1); }
     .expert-avatar { display: grid; width: 58px; height: 58px; place-items: center; margin-bottom: 17px; border-radius: 18px; color: var(--green); background: var(--mint); font-size: 1.15rem; font-weight: 850; }
@@ -294,6 +295,11 @@
           <a class="expert-card" href="experts.html#reader-body">
             <span class="expert-avatar" aria-hidden="true">박</span><p class="expert-specialty">복부 영상</p><h3>박하린 판독 전문가</h3>
             <p>복부 영상 판독 분야의 협업 경험을 바탕으로 효율적인 업무 흐름을 고민합니다.</p><span class="expert-link">프로필 소개 보기 <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="expert-card" href="profile/">
+            <img class="expert-photo" src="profile/giyong.jpg" alt="정기용 판독 전문가 프로필 사진">
+            <p class="expert-specialty">영상 판독 협업</p><h3>정기용 판독 전문가</h3>
+            <p>병원별 판독 요청과 원격 협업 흐름을 함께 살펴보는 예시 프로필입니다.</p><span class="expert-link">프로필 소개 보기 <span aria-hidden="true">→</span></span>
           </a>
         </div>
         <p class="expert-disclaimer">※ 아래 전문가는 페이지 구성 예시를 위한 가상 프로필입니다. 실제 인물이나 검증된 이력을 나타내지 않습니다.</p>
