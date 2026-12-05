@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>정기용 판독 전문가 | 원격판독</title>
+  <style>
+    :root { --forest:#123c35; --green:#167363; --mint:#dff2e9; --lime:#c8e9a8; --ink:#1e302d; --muted:#647570; --line:#dce8e2; }
+    * { box-sizing:border-box; }
+    body { margin:0; padding:28px 16px; color:var(--ink); background:#f3f8f5; font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif; line-height:1.7; }
+    .page { width:min(100%,860px); margin:0 auto; overflow:hidden; border:1px solid var(--line); border-radius:24px; background:#fff; box-shadow:0 20px 60px rgba(18,60,53,.11); }
+    header { padding:18px 28px; color:#fff; background:var(--forest); }
+    header a { color:#e0f0e7; text-decoration:none; font-size:.86rem; font-weight:700; }
+    main { display:grid; grid-template-columns:minmax(0, .9fr) minmax(0, 1.1fr); gap:34px; align-items:center; padding:36px; }
+    .photo { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:18px; }
+    .eyebrow { margin:0 0 8px; color:var(--green); font-size:.76rem; font-weight:850; letter-spacing:.1em; }
+    h1 { margin:0; color:var(--forest); font-size:clamp(1.8rem,5vw,2.6rem); line-height:1.25; letter-spacing:-.05em; }
+    .role { margin:7px 0 20px; color:var(--muted); }
+    .description { color:#52645e; font-size:.94rem; }
+    .tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .tag { padding:5px 10px; border-radius:999px; color:var(--green); background:var(--mint); font-size:.75rem; font-weight:750; }
+    .note { margin:0 36px 28px; padding:13px 16px; border:1px solid #e6d6b7; border-radius:12px; color:#655234; background:#fff9ea; font-size:.78rem; }
+    @media(max-width:640px) { body{padding:12px 8px}.page{border-radius:18px}header{padding:16px 20px}main{grid-template-columns:1fr;gap:23px;padding:20px}.photo{aspect-ratio:16/10}.note{margin:0 20px 20px} }
+  </style>
+</head>
+<body>
+  <article class="page">
+    <header><a href="../index.html#experts">← 전문가 목록으로 돌아가기</a></header>
+    <main>
+      <img class="photo" src="giyong.jpg" alt="정기용 판독 전문가 프로필 사진">
+      <div>
+        <p class="eyebrow">REMOTE READING · 예시 프로필</p>
+        <h1>정기용 판독 전문가</h1>
+        <p class="role">영상 판독 협업</p>
+        <p class="description">병원별 판독 요청과 원격 협업 흐름을 주제로 구성한 예시 소개입니다. 실제 전문 분야와 경력은 확인된 자료에 맞춰 수정할 수 있습니다.</p>
+        <div class="tags"><span class="tag">원격 협업</span><span class="tag">판독 요청 흐름</span><span class="tag">병원 맞춤 지원</span></div>
+      </div>
+    </main>
+    <p class="note">예시 프로필 안내: 이 페이지는 가상 프로필 예시이며 실제 인물이나 검증된 이력을 나타내지 않습니다.</p>
+  </article>
+</body>
+</html>
