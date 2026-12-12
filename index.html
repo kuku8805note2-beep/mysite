@@ -38,6 +38,14 @@
       color: #fff;
     }
     .nav { display: flex; align-items: center; justify-content: space-between; min-height: 82px; }
+    .nav-end { display: flex; align-items: center; gap: 22px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-link { font-size: .88rem; font-weight: 700; white-space: nowrap; }
+    .nav-weather { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: rgba(255,255,255,.92); font-size: .75rem; line-height: 1; white-space: nowrap; }
+    .nav-weather-date { color: rgba(255,255,255,.72); }
+    .nav-weather-condition { font-weight: 700; }
+    .nav-weather-temp { color: var(--lime); font-size: .85rem; font-weight: 800; }
+    .nav-weather-status { color: rgba(255,255,255,.72); }
     .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 1.15rem; font-weight: 800; letter-spacing: -.04em; }
     .brand-mark { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 12px; background: rgba(255,255,255,.12); }
     .brand-mark svg { width: 22px; height: 22px; }
@@ -161,7 +169,7 @@
       .contact-grid { grid-template-columns: 1fr; gap: 30px; }.contact-aside { position: static; }.contact-promise { max-width: 420px; }
     }
     @media (max-width: 640px) {
-      .wrap { width: min(100% - 36px, 520px); }.nav { min-height: 70px; }.brand { font-size: 1rem; }.brand-mark { width: 32px; height: 32px; }.nav-cta { min-height: 39px; padding: 0 14px; font-size: .78rem; }
+      .wrap { width: min(100% - 36px, 520px); }.nav { min-height: 70px; }.brand { font-size: 1rem; }.brand-mark { width: 32px; height: 32px; }.nav-end { gap: 10px; }.nav-links { gap: 10px; }.nav-link { font-size: .7rem; }.nav-weather { gap: 4px; font-size: .62rem; }.nav-weather-temp { font-size: .68rem; }.nav-cta { min-height: 39px; padding: 0 14px; font-size: .78rem; }
       .hero { padding: 120px 0 54px; }.hero-grid { gap: 5px; }.eyebrow { font-size: .68rem; }.hero-copy { margin: 18px 0 24px; font-size: .97rem; }.hero-actions { display: grid; grid-template-columns: 1fr; }.hero-actions .button { width: 100%; }.hero-note { font-size: .72rem; }
       .visual { min-height: 315px; }.scan-card { width: 82%; padding: 16px; border-radius: 22px; }.scan-image { inset: 54px 17px 48px; }.scan-bottom { right: 17px; bottom: 16px; left: 17px; }.floating-tag { padding: 10px 12px; font-size: .72rem; }.tag-a { top: 15px; right: 0; }.tag-b { bottom: 6px; left: 0; }.tag-icon { width: 29px; height: 29px; }
       .trust-inner { justify-content: flex-start; gap: 11px 18px; min-height: 72px; flex-wrap: wrap; padding: 14px 0; font-size: .7rem; }.trust-item { gap: 5px; }
@@ -181,7 +189,18 @@
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.64 5.64l12.72 12.72m0-12.72L5.64 18.36" stroke="#C8E9A8" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="3.4" fill="#fff"/></svg></span>
         <span>원격판독</span>
       </a>
-      <a class="nav-cta" href="#contact">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+      <div class="nav-end">
+        <div class="nav-links">
+          <div class="nav-weather" aria-label="오늘 날씨">
+            <span id="weather-date" class="nav-weather-date"></span>
+            <span id="weather-condition" class="nav-weather-condition">날씨 불러오는 중</span>
+            <span id="weather-temp" class="nav-weather-temp"></span>
+            <span id="weather-status" class="nav-weather-status" role="status"></span>
+          </div>
+          <a class="nav-link" href="#product">제품 소개</a>
+        </div>
+        <a class="nav-cta" href="#contact">무료 샘플 신청 <span aria-hidden="true">→</span></a>
+      </div>
     </nav>
   </header>
 
@@ -353,6 +372,99 @@
     </div>
   </footer>
   <script>
+    // 공공데이터포털에서 발급받은 일반 인증키를 여기에 입력하세요.
+    const WEATHER_API_KEY = '6f3381b0db94511dd014cb18a1eb69edf0e7c638717425e61e7025accd072672';
+    const WEATHER_GRID = { nx: 60, ny: 127 }; // 서울 기준 격자 좌표
+    const weatherDateElement = document.getElementById('weather-date');
+    const weatherConditionElement = document.getElementById('weather-condition');
+    const weatherTempElement = document.getElementById('weather-temp');
+    const weatherStatusElement = document.getElementById('weather-status');
+
+    function getKoreaDateParts(date) {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short'
+      }).formatToParts(date);
+      return Object.fromEntries(parts.map(part => [part.type, part.value]));
+    }
+
+    function formatKoreaDate(date) {
+      const parts = getKoreaDateParts(date);
+      const weekdays = { Sun: '일', Mon: '월', Tue: '화', Wed: '수', Thu: '목', Fri: '금', Sat: '토' };
+      return `${Number(parts.month)}월 ${Number(parts.day)}일 (${weekdays[parts.weekday]})`;
+    }
+
+    function getLatestForecastBaseTime(date) {
+      const parts = getKoreaDateParts(date);
+      const hour = Number(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', hour: '2-digit', hourCycle: 'h23'
+      }).format(date));
+      const minute = Number(new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Seoul', minute: '2-digit'
+      }).format(date));
+      const releaseHours = [2, 5, 8, 11, 14, 17, 20, 23];
+      // 발표 후 자료가 제공되는 데 걸리는 시간을 고려해 10분 뒤부터 사용합니다.
+      const availableHour = minute < 10 ? hour - 1 : hour;
+      const baseHour = releaseHours.filter(value => value <= availableHour).pop();
+      if (baseHour === undefined) return null;
+      return { baseDate: `${parts.year}${parts.month}${parts.day}`, baseTime: `${String(baseHour).padStart(2, '0')}00` };
+    }
+
+    function describeWeather(pty, sky) {
+      if (pty === '1' || pty === '5') return '비';
+      if (pty === '2' || pty === '6') return '비/눈';
+      if (pty === '3' || pty === '7') return '눈';
+      if (pty === '4') return '소나기';
+      if (sky === '1') return '맑음';
+      if (sky === '3') return '구름 많음';
+      if (sky === '4') return '흐림';
+      return '날씨 정보';
+    }
+
+    async function loadTodayWeather() {
+      const now = new Date();
+      weatherDateElement.textContent = formatKoreaDate(now);
+      if (!WEATHER_API_KEY || WEATHER_API_KEY === '여기에_공공데이터포털_인증키_입력') {
+        weatherConditionElement.textContent = '인증키 입력 필요';
+        return;
+      }
+      const base = getLatestForecastBaseTime(now);
+      if (!base) {
+        weatherConditionElement.textContent = '예보 준비 중';
+        return;
+      }
+      const query = new URLSearchParams({
+        serviceKey: WEATHER_API_KEY, pageNo: '1', numOfRows: '1000', dataType: 'JSON',
+        base_date: base.baseDate, base_time: base.baseTime,
+        nx: String(WEATHER_GRID.nx), ny: String(WEATHER_GRID.ny)
+      });
+      const endpoint = `https://apis.data.go.kr/1360000/VilageFcstInfoService_2.0/getVilageFcst?${query}`;
+      try {
+        const response = await fetch(endpoint);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const payload = await response.json();
+        const header = payload.response?.header;
+        if (header?.resultCode !== '00') throw new Error(header?.resultMsg || 'API 응답 오류');
+        const items = payload.response?.body?.items?.item || [];
+        const today = getKoreaDateParts(now);
+        const todayKey = `${today.year}${today.month}${today.day}`;
+        const currentTime = Number(new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+        }).format(now).replace(':', ''));
+        const times = [...new Set(items.filter(item => item.fcstDate === todayKey && Number(item.fcstTime) >= currentTime).map(item => item.fcstTime))].sort();
+        const targetTime = times[0] || [...new Set(items.filter(item => item.fcstDate === todayKey).map(item => item.fcstTime))].sort().pop();
+        if (!targetTime) throw new Error('오늘 예보가 없습니다.');
+        const forecast = items.filter(item => item.fcstDate === todayKey && item.fcstTime === targetTime);
+        const values = Object.fromEntries(forecast.map(item => [item.category, item.fcstValue]));
+        weatherConditionElement.textContent = describeWeather(values.PTY, values.SKY);
+        weatherTempElement.textContent = values.TMP ? `${values.TMP}°` : '';
+      } catch (error) {
+        weatherConditionElement.textContent = '날씨 조회 실패';
+        weatherStatusElement.textContent = '인증키·네트워크 확인';
+        console.error('기상청 단기예보 조회 실패:', error);
+      }
+    }
+    loadTodayWeather();
+
     // 폼 입력을 확인하고, 접수 서버 연결 전에는 안내 메시지를 표시합니다.
     document.getElementById('sample-form').addEventListener('submit', function (event) {
       event.preventDefault();
